@@ -6,6 +6,7 @@ import {
   output,
   TemplateRef,
 } from '@angular/core';
+import { CardItemTemplateDirective } from './card-item.directive';
 
 @Component({
   selector: 'app-card',
@@ -13,7 +14,7 @@ import {
     class: 'flex w-fit flex-col gap-3 rounded-md border-2 border-black p-4',
   },
   template: `
-    <ng-content />
+    <ng-content select="img" />
 
     <section>
       @for (item of list(); track item) {
@@ -33,7 +34,7 @@ import {
 })
 export class CardComponent {
   readonly list = input<any[] | null>(null);
-  readonly listItemTemplate = contentChild('listItemTemplate', {
+  readonly listItemTemplate = contentChild.required(CardItemTemplateDirective, {
     read: TemplateRef,
   });
   readonly add = output<void>();

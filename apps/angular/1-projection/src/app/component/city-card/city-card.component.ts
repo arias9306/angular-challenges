@@ -5,6 +5,7 @@ import {
   FakeHttpService,
   randomCity,
 } from '../../data-access/fake-http.service';
+import { CardItemTemplateDirective } from '../../ui/card/card-item.directive';
 import { CardComponent } from '../../ui/card/card.component';
 import { ListItemComponent } from '../../ui/list-item/list-item.component';
 
@@ -14,7 +15,7 @@ import { ListItemComponent } from '../../ui/list-item/list-item.component';
     <app-card class="bg-light-blue" [list]="cities()" (add)="addCity()">
       <img ngSrc="assets/img/city.png" width="200" height="200" />
 
-      <ng-template #listItemTemplate let-city>
+      <ng-template cardItemTemplate let-city>
         <app-list-item [name]="city.name" (delete)="deleteCity(city.id)" />
       </ng-template>
     </app-card>
@@ -26,7 +27,12 @@ import { ListItemComponent } from '../../ui/list-item/list-item.component';
       }
     `,
   ],
-  imports: [CardComponent, NgOptimizedImage, ListItemComponent],
+  imports: [
+    CardComponent,
+    NgOptimizedImage,
+    ListItemComponent,
+    CardItemTemplateDirective,
+  ],
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class CityCardComponent {

@@ -5,6 +5,7 @@ import {
   randTeacher,
 } from '../../data-access/fake-http.service';
 import { TeacherStore } from '../../data-access/teacher.store';
+import { CardItemTemplateDirective } from '../../ui/card/card-item.directive';
 import { CardComponent } from '../../ui/card/card.component';
 import { ListItemComponent } from '../../ui/list-item/list-item.component';
 
@@ -14,7 +15,7 @@ import { ListItemComponent } from '../../ui/list-item/list-item.component';
     <app-card [list]="teachers()" class="bg-light-red" (add)="addTeacher()">
       <img ngSrc="assets/img/teacher.png" width="200" height="200" />
 
-      <ng-template #listItemTemplate let-teacher>
+      <ng-template cardItemTemplate let-teacher>
         <app-list-item
           [name]="teacher.firstName"
           (delete)="deleteTeacher(teacher.id)" />
@@ -28,7 +29,12 @@ import { ListItemComponent } from '../../ui/list-item/list-item.component';
       }
     `,
   ],
-  imports: [CardComponent, NgOptimizedImage, ListItemComponent],
+  imports: [
+    CardComponent,
+    NgOptimizedImage,
+    ListItemComponent,
+    CardItemTemplateDirective,
+  ],
 })
 export class TeacherCardComponent implements OnInit {
   private http = inject(FakeHttpService);

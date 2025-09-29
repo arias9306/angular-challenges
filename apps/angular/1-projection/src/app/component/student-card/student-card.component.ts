@@ -10,6 +10,7 @@ import {
   randStudent,
 } from '../../data-access/fake-http.service';
 import { StudentStore } from '../../data-access/student.store';
+import { CardItemTemplateDirective } from '../../ui/card/card-item.directive';
 import { CardComponent } from '../../ui/card/card.component';
 import { ListItemComponent } from '../../ui/list-item/list-item.component';
 
@@ -19,7 +20,7 @@ import { ListItemComponent } from '../../ui/list-item/list-item.component';
     <app-card [list]="students()" class="bg-light-green" (add)="addStudent()">
       <img ngSrc="assets/img/student.webp" width="200" height="200" />
 
-      <ng-template #listItemTemplate let-student>
+      <ng-template cardItemTemplate let-student>
         <app-list-item
           [name]="student.firstName"
           (delete)="deleteStudent(student.id)" />
@@ -33,7 +34,12 @@ import { ListItemComponent } from '../../ui/list-item/list-item.component';
       }
     `,
   ],
-  imports: [CardComponent, NgOptimizedImage, ListItemComponent],
+  imports: [
+    CardComponent,
+    NgOptimizedImage,
+    ListItemComponent,
+    CardItemTemplateDirective,
+  ],
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class StudentCardComponent implements OnInit {
