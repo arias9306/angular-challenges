@@ -20,7 +20,7 @@ import { ListItemComponent } from '../../ui/list-item/list-item.component';
     <app-card [list]="students()" class="bg-light-green" (add)="addStudent()">
       <img ngSrc="assets/img/student.webp" width="200" height="200" />
 
-      <ng-template cardItemTemplate let-student>
+      <ng-template [cardItemTemplate]="students()" let-student>
         <app-list-item
           [name]="student.firstName"
           (delete)="deleteStudent(student.id)" />

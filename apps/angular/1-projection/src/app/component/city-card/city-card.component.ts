@@ -15,7 +15,7 @@ import { ListItemComponent } from '../../ui/list-item/list-item.component';
     <app-card class="bg-light-blue" [list]="cities()" (add)="addCity()">
       <img ngSrc="assets/img/city.png" width="200" height="200" />
 
-      <ng-template cardItemTemplate let-city>
+      <ng-template [cardItemTemplate]="cities()" let-city>
         <app-list-item [name]="city.name" (delete)="deleteCity(city.id)" />
       </ng-template>
     </app-card>

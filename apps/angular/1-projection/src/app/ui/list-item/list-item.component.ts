@@ -7,13 +7,12 @@ import {
 
 @Component({
   selector: 'app-list-item',
+  host: { class: 'border-grey-300 flex justify-between border px-2 py-1' },
   template: `
-    <div class="border-grey-300 flex justify-between border px-2 py-1">
-      {{ name() }}
-      <button (click)="delete.emit()">
-        <img class="h-5" src="assets/svg/trash.svg" />
-      </button>
-    </div>
+    {{ name() }}
+    <button (click)="delete.emit()">
+      <img class="h-5" src="assets/svg/trash.svg" />
+    </button>
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,
 })

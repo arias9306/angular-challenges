@@ -13,9 +13,9 @@ import { ListItemComponent } from '../../ui/list-item/list-item.component';
   selector: 'app-teacher-card',
   template: `
     <app-card [list]="teachers()" class="bg-light-red" (add)="addTeacher()">
-      <img ngSrc="assets/img/teacher.png" width="200" height="200" />
+      <img ngSrc="assets/img/teacher.png" width="200" height="200" priority />
 
-      <ng-template cardItemTemplate let-teacher>
+      <ng-template [cardItemTemplate]="teachers()" let-teacher>
         <app-list-item
           [name]="teacher.firstName"
           (delete)="deleteTeacher(teacher.id)" />
