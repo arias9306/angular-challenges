@@ -8,16 +8,19 @@ import { TodoStore } from './services/todo.store';
   imports: [MatProgressSpinnerModule],
   selector: 'app-root',
   template: `
-    <h1>Todo List {{ todos().length }}</h1>
+    @let todos = this.todos();
+    <h1>Todo List - #{{ todos.length }}</h1>
     @if (loading()) {
       <mat-spinner></mat-spinner>
     } @else {
-      <ul>
-        @for (todo of todos(); track todo.id) {
+      <ul class="todo-list">
+        @for (todo of todos; track todo.id) {
           <li>
-            {{ todo.title }}
-            <button (click)="update(todo)">Update</button>
-            <button (click)="delete(todo.id)">Delete</button>
+            <span class="todo-title">{{ todo.title }}</span>
+            <div class="todo-actions">
+              <button (click)="update(todo)">Update</button>
+              <button (click)="delete(todo.id)">Delete</button>
+            </div>
           </li>
         }
       </ul>
@@ -26,7 +29,7 @@ import { TodoStore } from './services/todo.store';
       <p style="color: red;">Error: {{ error() }}</p>
     }
   `,
-  styles: [],
+  styleUrls: ['./app.component.css'],
   providers: [TodoStore],
 })
 export class AppComponent {
