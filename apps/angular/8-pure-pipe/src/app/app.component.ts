@@ -1,18 +1,17 @@
 import { Component } from '@angular/core';
+import { HeavyComputationPipe } from './heavyComputation.pipe';
 
 @Component({
   selector: 'app-root',
+  imports: [HeavyComputationPipe],
   template: `
-    @for (person of persons; track person) {
-      {{ heavyComputation(person, $index) }}
-    }
+    <ul style="list-style: none;">
+      @for (person of persons; track person) {
+        <li>{{ person | heavyComputation: $index }}</li>
+      }
+    </ul>
   `,
 })
 export class AppComponent {
-  persons = ['toto', 'jack'];
-
-  heavyComputation(name: string, index: number) {
-    // very heavy computation
-    return `${name} - ${index}`;
-  }
+  persons = ['toto', 'jack', 'marie', 'lucie', 'sophie', 'jean'];
 }
