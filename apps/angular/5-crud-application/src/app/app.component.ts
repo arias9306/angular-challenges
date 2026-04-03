@@ -1,49 +1,50 @@
-import { HttpClient } from '@angular/common/http';
-import { Component, inject, OnInit } from '@angular/core';
+import { Component, inject } from '@angular/core';
+import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { randText } from '@ngneat/falso';
+import { Todo } from './models/todo.model';
+import { TodoStore } from './services/todo.store';
 
 @Component({
-  imports: [],
+  imports: [MatProgressSpinnerModule],
   selector: 'app-root',
   template: `
-    @for (todo of todos; track todo.id) {
-      {{ todo.title }}
-      <button (click)="update(todo)">Update</button>
+    @let todos = this.todos();
+    <h1>Todo List - #{{ todos.length }}</h1>
+    @if (loading()) {
+      <mat-spinner></mat-spinner>
+    } @else {
+      <ul class="todo-list">
+        @for (todo of todos; track todo.id) {
+          <li>
+            <span class="todo-title">{{ todo.title }}</span>
+            <div class="todo-actions">
+              <button (click)="update(todo)">Update</button>
+              <button (click)="delete(todo.id)">Delete</button>
+            </div>
+          </li>
+        }
+      </ul>
+    }
+    @if (hasError()) {
+      <p style="color: red;">Error: {{ error() }}</p>
     }
   `,
-  styles: [],
+  styleUrls: ['./app.component.css'],
+  providers: [TodoStore],
 })
-export class AppComponent implements OnInit {
-  private http = inject(HttpClient);
+export class AppComponent {
+  private readonly todoStore = inject(TodoStore);
+  protected readonly todos = this.todoStore.entities;
+  protected readonly hasError = this.todoStore.hasError;
+  protected readonly error = this.todoStore.error;
+  protected readonly loading = this.todoStore.loading;
 
-  todos!: any[];
-
-  ngOnInit(): void {
-    this.http
-      .get<any[]>('https://jsonplaceholder.typicode.com/todos')
-      .subscribe((todos) => {
-        this.todos = todos;
-      });
+  update(todo: Todo) {
+    todo.title = randText();
+    this.todoStore.updateTodo(todo);
   }
 
-  update(todo: any) {
-    this.http
-      .put<any>(
-        `https://jsonplaceholder.typicode.com/todos/${todo.id}`,
-        JSON.stringify({
-          todo: todo.id,
-          title: randText(),
-          body: todo.body,
-          userId: todo.userId,
-        }),
-        {
-          headers: {
-            'Content-type': 'application/json; charset=UTF-8',
-          },
-        },
-      )
-      .subscribe((todoUpdated: any) => {
-        this.todos[todoUpdated.id - 1] = todoUpdated;
-      });
+  delete(id: number) {
+    this.todoStore.deleteTodo(id);
   }
 }
